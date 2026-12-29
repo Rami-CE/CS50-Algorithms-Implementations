@@ -1,3 +1,9 @@
+# Compiled C programs
+*.o
+*.out
+linear_search
+binary_search
+
 # Prerequisites
 *.d
 
