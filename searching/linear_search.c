@@ -1,21 +1,36 @@
-#include <stdio.h> 
+#include <stdio.h>
+#include <stdlib.h>
+#include "read_array.h"
 
 int linear_search(const int [], int, int);
 
 int main(void) 
 {
-    int arr[] = {11, 2, 5, 99, 5, 0};
-    int target;
+    int size;
+    printf("Enter the size of your array: ");
+    scanf("%d", &size);
 
+    if (size <= 0) 
+    {
+        printf("Size must be positive.\n");
+        return 1;
+    }
+
+    int *array = read_array(size);
+
+    int target;
     printf("Target: ");
     scanf("%d", &target);
 
-    int index = linear_search(arr, sizeof(arr) / sizeof(arr[0]), target);
+    int index = linear_search(array, size, target);
 
     if (index != -1)         
-        printf("Target %d found at index %d \n", arr[index], index);
+        printf("Target %d found at index %d \n", array[index], index);
     else 
         printf("Target %d not found.\n", target);
+
+    free(array);
+    array = NULL;
 
     return 0;
 }
