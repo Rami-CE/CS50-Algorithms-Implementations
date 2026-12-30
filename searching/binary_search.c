@@ -1,15 +1,22 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "read_array.h"
+#include "../utils/read_array.h"
 
 
 int binary_search(const int [], int, int);
+int check_sorted(const int [], int);
 
 int main(void) 
 {
     int size;
     printf("Enter the size of your array: ");
-    scanf("%d", &size);
+    
+    if (scanf("%d", &size) != 1) 
+    {
+        printf("Invalid input. Please enter an integer.\n");
+        return 1;
+    }
+    
 
     if (size <= 0) 
     {
@@ -17,8 +24,16 @@ int main(void)
         return 1;
     }
 
+    printf("Requires sorted array in ascending order.\n");
+
     int *array = read_array(size);
     
+    if (check_sorted(array, size) == 0) 
+    {
+        printf("Array is not sorted in ascending order. Please sort the array and try again.\n");
+        free(array);
+        return 1;
+    }
 
     int target;
     printf("\nTarget: ");
@@ -56,4 +71,16 @@ int binary_search(const int array[], int size, int target)
     }    
     
     return -1;
+}
+
+int check_sorted(const int array[], int size) 
+{
+    for (int i = 0; i < size - 1; i++)
+    {
+        if (array[i] > array[i + 1])
+        {
+            return 0; // Not sorted
+        }
+    }
+    return 1; // Sorted
 }

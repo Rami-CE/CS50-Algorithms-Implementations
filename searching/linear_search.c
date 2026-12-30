@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "read_array.h"
+#include "../utils/read_array.h"
 
 int linear_search(const int [], int, int);
 
