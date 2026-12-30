@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "../utils/read_array.h"
+#include "../utils/array_util.h"
 
 int linear_search(const int [], int, int);
 
@@ -8,7 +8,11 @@ int main(void)
 {
     int size;
     printf("Enter the size of your array: ");
-    scanf("%d", &size);
+    if (scanf("%d", &size) != 1)
+    {
+        printf("Invalid input. Please enter an integer.\n");
+        return 1;
+    }
 
     if (size <= 0) 
     {
@@ -17,6 +21,11 @@ int main(void)
     }
 
     int *array = read_array(size);
+
+    if (array == NULL)
+    {
+        return 1;
+    }
 
     int target;
     printf("Target: ");

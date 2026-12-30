@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "../utils/read_array.h"
+#include "../utils/array_util.h"
 
 
 int binary_search(const int [], int, int);
-int check_sorted(const int [], int);
 
 int main(void) 
 {
@@ -27,6 +26,11 @@ int main(void)
     printf("Requires sorted array in ascending order.\n");
 
     int *array = read_array(size);
+
+    if (array == NULL)
+    {
+        return 1;
+    }
     
     if (check_sorted(array, size) == 0) 
     {
@@ -73,14 +77,3 @@ int binary_search(const int array[], int size, int target)
     return -1;
 }
 
-int check_sorted(const int array[], int size) 
-{
-    for (int i = 0; i < size - 1; i++)
-    {
-        if (array[i] > array[i + 1])
-        {
-            return 0; // Not sorted
-        }
-    }
-    return 1; // Sorted
-}

@@ -1,14 +1,20 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "read_array.h"
+#include "array_util.h"
 
 int *read_array(int size) 
 {
+    if (size <= 0)
+    {
+        printf("Size must be positive.\n");
+        return NULL;
+    }
+
     int *array = calloc(size, sizeof(int));
     if (array == NULL) 
     {
         printf("Memory allocation failed.\n");
-        exit(1);
+        return NULL;
     }
 
     printf("Enter %d integers:\n", size);
@@ -18,7 +24,7 @@ int *read_array(int size)
         {
             printf("Invalid input. Please enter an integer.\n");
             free(array);
-            exit(1);
+            return NULL;
         }
     }
 
